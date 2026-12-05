@@ -1,0 +1,15 @@
+GrowSpace versi React (Inertia) — ekstrak ke C:\laragon\www\sakinahjambi, pilih Replace.
+
+1) Pasang paket (sekali saja), di terminal proyek:
+   composer require inertiajs/inertia-laravel
+   npm install react react-dom @inertiajs/react @vitejs/plugin-react
+
+2) Jalankan:
+   php artisan config:clear
+   php artisan migrate
+   php artisan db:seed --class=SakinahSeeder
+   npm run dev        (biarkan terbuka)
+   php artisan serve  (terminal kedua)
+
+File Blade lama di resources/views tidak dipakai lagi dan boleh dibiarkan.
+Akun contoh: admin@sakinahjambi.test / password dan peserta@sakinahjambi.test / password

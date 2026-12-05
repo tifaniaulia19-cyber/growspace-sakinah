@@ -1,0 +1,14 @@
+GrowSpace — paket fitur lengkap (ekstrak ke C:\laragon\www\sakinahjambi, pilih Replace)
+
+Setelah ekstrak, jalankan di terminal proyek:
+
+  php artisan config:clear
+  php artisan migrate
+  php artisan db:seed --class=SakinahSeeder
+  npm run dev        (biarkan terbuka)
+  php artisan serve  (terminal kedua)
+
+Opsional: di .env ubah  APP_LOCALE=id  agar nama hari dan bulan berbahasa Indonesia.
+Opsional: simpan foto latar beranda di public/images/hero.jpg
+
+Akun contoh: admin@sakinahjambi.test / password  dan  peserta@sakinahjambi.test / password

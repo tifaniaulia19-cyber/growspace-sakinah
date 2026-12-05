@@ -1,0 +1,165 @@
+@import url('https://fonts.bunny.net/css?family=cormorant-garamond:500i,600i');
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.jsx';
+
+/* PALING BAWAH file */
+.hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.hero-word {
+    display: inline-block;
+    padding: 0 0.06em 0.12em;
+    opacity: 0;
+    background-image: linear-gradient(
+        110deg,
+        #f3e9d2 0%,
+        #f3e9d2 35%,
+        #e0b34f 50%,
+        #f3e9d2 65%,
+        #f3e9d2 100%
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation:
+        word-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards,
+        shimmer 5s linear infinite;
+}
+
+@keyframes word-in {
+    from { opacity: 0; transform: translateY(24px); filter: blur(8px); }
+    to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes shimmer {
+    from { background-position: 100% 0; }
+    to   { background-position: -100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-word { animation: none; opacity: 1; }
+}
+
+@theme {
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+    --color-cream: #f1efe7;
+    --color-cream-dark: #e3dfd0;
+    --color-gold: #d8a64b;
+    --color-gold-dark: #b8862f;
+    --color-tan: #bc9467;
+    --color-umber: #5a3b28;
+    --color-espresso: #2b170c;
+    --color-espresso-soft: #3a2417;
+    --color-ink: #0d0a08;
+}
+
+@layer base {
+    body {
+        @apply bg-ink font-sans text-cream antialiased;
+    }
+}
+
+.font-aesthetic {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.font-script {
+    font-family: 'Great Vibes', cursive !important;
+    font-weight: 400;
+}
+
+.marquee { overflow: hidden; }
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 35s linear infinite;
+}
+@keyframes marquee {
+    to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+}
+
+@layer components {
+    .pattern-star {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23D8A64B' stroke-opacity='.16' stroke-width='1'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: 80px 80px;
+    }
+
+    .heading-caps {
+        @apply font-display uppercase tracking-wide;
+    }
+
+    .rule-gold {
+        @apply h-px w-full bg-gold/40;
+    }
+
+    .btn,
+    .btn-gold,
+    .btn-dark,
+    .btn-ghost,
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2 rounded-sm px-5 py-2.5 text-sm font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ink;
+    }
+    .btn-gold {
+        @apply bg-gold text-espresso hover:bg-gold-dark hover:text-cream;
+    }
+    .btn-dark {
+        @apply bg-espresso text-cream hover:bg-umber;
+    }
+    .btn-ghost {
+        @apply border border-gold/60 text-cream hover:bg-gold/10;
+    }
+    .btn-danger {
+        @apply border border-red-800/50 text-red-800 hover:bg-red-800 hover:text-cream;
+    }
+
+    .card-cream {
+        @apply rounded-md bg-cream p-6 text-espresso;
+    }
+    .card-dark {
+        @apply rounded-md border border-gold/25 bg-espresso/70 p-6;
+    }
+
+    .label {
+        @apply mb-1.5 block text-sm font-medium text-espresso;
+    }
+    .field {
+        @apply w-full rounded-sm border border-tan/50 bg-white/70 px-3 py-2.5 text-espresso placeholder:text-umber/50 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40;
+    }
+    .field-error {
+        @apply mt-1 text-sm text-red-700;
+    }
+    .check {
+        @apply size-4 rounded-sm border-tan accent-gold-dark;
+    }
+
+    .table-clean {
+        @apply w-full text-left text-sm;
+    }
+    .table-clean th {
+        @apply border-b border-tan/40 pb-2 pr-4 font-medium text-umber;
+    }
+    .table-clean td {
+        @apply border-b border-tan/20 py-3 pr-4 align-top;
+    }
+
+    .prose-sakinah p {
+        @apply mb-4 leading-7;
+    }
+}
