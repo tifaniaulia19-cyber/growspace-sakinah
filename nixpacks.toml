@@ -15,7 +15,7 @@ nixPkgs = [
 [phases.install]
 cmds = [
   "composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist",
-  "npm ci"
+  "rm -rf node_modules package-lock.json && npm install --no-audit --no-fund --include=optional"
 ]
 
 [phases.build]
